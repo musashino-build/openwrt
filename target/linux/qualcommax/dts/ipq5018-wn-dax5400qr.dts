@@ -164,7 +164,9 @@
 					env-size = <0x40000>;
 
 					macaddr_appsblenv_ethaddr: ethaddr {
-						#nvmem-cell-cells = <1>;
+					};
+
+					macaddr_appsblenv_eth1addr: eth1addr {
 					};
 				};
 			};
@@ -182,7 +184,7 @@
 &gmac0 {
 	status = "okay";
 
-	nvmem-cells = <&macaddr_appsblenv_ethaddr 0>;
+	nvmem-cells = <&macaddr_appsblenv_ethaddr>;
 	nvmem-cell-names = "mac-address";
 };
 
@@ -190,7 +192,7 @@
 	status = "okay";
 
 	label = "wan";
-	nvmem-cells = <&macaddr_appsblenv_ethaddr 2>;
+	nvmem-cells = <&macaddr_appsblenv_eth1addr>;
 	nvmem-cell-names = "mac-address";
 
 	phy-handle = <&rtl8221b>;
